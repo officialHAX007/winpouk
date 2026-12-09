@@ -18,13 +18,11 @@ GiftHub is a private, single-owner personal finance and trading card tracker. It
 
 ## Tech stack
 
-- React, Vite, TypeScript, Tailwind CSS, Recharts, Lucide
-- Node.js, Express, Prisma ORM, SQLite
+React, Vite, TypeScript, Tailwind CSS, Recharts, Lucide, Node.js, Express, Prisma ORM, and SQLite.
 
 ## Requirements
 
-- Node.js 20.19+ (Node 22 LTS recommended)
-- npm 10+
+Node.js 20.19+ (Node 22 LTS recommended) and npm 10+.
 
 ## Run locally
 

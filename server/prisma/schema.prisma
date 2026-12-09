@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url = env("DATABASE_URL")
+}
+
+model Transaction {
+  id String @id @default(cuid())
+  name String
+  amount Float
+  type String
+  category String
+  date DateTime
+  paymentMethod String @default("Cash")
+  notes String?
+  linkedCardId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([date, type, category])
+  @@index([linkedCardId])
+}
+
+model TradingCard {
+  id String @id @default(cuid())
+  name String
+  playerName String?
+  imageUrl String?
+  series String?
+  cardNumber String?
+  purchasePrice Float
+  purchaseDate DateTime
+  seller String?
+  additionalCosts Float @default(0)
+  purchaseNotes String?
+  status String @default("AVAILABLE")
+  salePrice Float?
+  saleDate DateTime?
+  buyer String?
+  sellingFees Float @default(0)
+  shippingExpenses Float @default(0)
+  saleNotes String?
+  purchaseTransactionId String? @unique
+  saleTransactionId String? @unique
+  saleFeesTransactionId String? @unique
+  saleShippingTransactionId String? @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status, purchaseDate, saleDate])
+}
+
+model Setting {
+  key String @id
+  value String
+  updatedAt DateTime @updatedAt
+}
+
+model User {
+  id String @id @default(cuid())
+  username String @unique
+  passwordHash String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
